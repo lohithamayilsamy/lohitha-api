@@ -1,0 +1,62 @@
+<html>
+<head>
+    <titl<!DOCTYPE html>
+e>Weather Forecast</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e3f2fd;
+            padding: 30px;
+        }
+
+        .weather {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="weather">
+        <h1>Weather Forecast</h1>
+        <h2 id="city">Erode, Tamil Nadu</h2>
+        <h1 id="temperature">Loading...</h1>
+        <p id="details"></p>
+    </div>
+
+    <script>
+        async function getWeather() {
+            const url =
+              "https://api.open-meteo.com/v1/forecast" +
+              "?latitude=11.34&longitude=77.72" +
+              "&current=temperature_2m,relative_humidity_2m,wind_speed_10m";
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                const weather = data.current;
+
+                document.getElementById("temperature")
+                    .textContent = weather.temperature_2m + " °C";
+
+                document.getElementById("details").textContent =
+                    "Humidity: " + weather.relative_humidity_2m +
+                    "% | Wind Speed: " + weather.wind_speed_10m +
+                    " km/h";
+
+            } catch (error) {
+                document.getElementById("temperature")
+                    .textContent = "Unable to load weather";
+            }
+        }
+
+        getWeather();
+    </script>
+
+</body>
+</html>
